@@ -18,9 +18,10 @@ pub fn app() -> Router {
 pub fn app_with_config(config: config::Config, ct: tokio_util::sync::CancellationToken) -> Router {
     let public_url = url::Url::parse(&config.accepted_origin).expect("validated origin");
     let public_host = public_url.host_str().expect("origin has host").to_owned();
+    let server = tools::McpServer::default();
     let service: StreamableHttpService<tools::McpServer, LocalSessionManager> =
         StreamableHttpService::new(
-            || Ok(tools::McpServer::default()),
+            move || Ok(server.clone()),
             Default::default(),
             StreamableHttpServerConfig::default()
                 .with_allowed_hosts([

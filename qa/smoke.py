@@ -42,8 +42,15 @@ with urllib.request.urlopen(request, timeout=15) as response:
     assert response.status in (200, 202, 204)
 checks.append('initialized notification accepted')
 listed = rpc('tools/list')['result']['tools']
-assert [tool['name'] for tool in listed] == ['marco'], listed
-checks.append('exactly one discoverable tool: marco')
+import math
+specs = json.loads((Path(__file__).resolve().parents[1]/'src/tools/catalog.json').read_text())
+assert sorted(tool['name'] for tool in listed) == sorted(['marco']+[s['name'] for s in specs])
+for spec in specs:
+    name = spec['name']
+    for args_in, expected in spec['tests']:
+        answer = rpc('tools/call', {'name':name,'arguments':args_in})['result']
+        assert math.isclose(float(answer['content'][0]['text']), expected, rel_tol=1e-8, abs_tol=1e-10), name
+    checks.append(name + ' examples passed')
 result = rpc('tools/call', {'name': 'marco', 'arguments': {}})['result']
 assert result['content'] == [{'type': 'text', 'text': 'polo'}], result
 assert not result.get('isError', False)

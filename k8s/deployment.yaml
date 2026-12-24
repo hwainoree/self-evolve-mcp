@@ -30,14 +30,16 @@ spec:
           command: [sh, -ec]
           args:
             - |
-              curl --fail --location --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BINARY_URL" -o /runtime/self-evolve-mcp
-              printf '%s  %s\n' "$BINARY_SHA256" /runtime/self-evolve-mcp | sha256sum -c -
-              chmod 0555 /runtime/self-evolve-mcp
+              rm -f /runtime/self-evolve-mcp.part
+              curl --fail --location --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BINARY_URL" -o /runtime/self-evolve-mcp.part
+              printf '%s  %s\n' "$BINARY_SHA256" /runtime/self-evolve-mcp.part | sha256sum -c -
+              chmod 0555 /runtime/self-evolve-mcp.part
+              mv -f /runtime/self-evolve-mcp.part /runtime/self-evolve-mcp
           env:
             - name: BINARY_URL
-              value: https://github.com/hwainoree/self-evolve-mcp/releases/download/v0.1.1/self-evolve-mcp-linux-aarch64
+              value: https://github.com/hwainoree/self-evolve-mcp/releases/download/v0.2.0/self-evolve-mcp-linux-aarch64
             - name: BINARY_SHA256
-              value: 645a365adf864eba00fa88dae509bba06068a936a1a9df627bced95f400e93b0
+              value: 87277972f4b76118263323a815fd9c88c76add96e1cd3c01f038d493566c5808
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

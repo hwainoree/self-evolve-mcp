@@ -1,3 +1,4 @@
+mod catalog;
 pub mod marco;
 
 use rmcp::{
@@ -15,7 +16,7 @@ pub struct McpServer {
 impl Default for McpServer {
     fn default() -> Self {
         Self {
-            tool_router: Self::marco_router(),
+            tool_router: catalog::router(),
         }
     }
 }

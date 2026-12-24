@@ -11,6 +11,7 @@ import urllib.request
 
 root = Path(__file__).resolve().parents[1]
 binary = root / "target/release/self-evolve-mcp"
+subprocess.run([os.sys.executable,"-B",str(root/"qa/test_catalog.py")],check=True)
 assert binary.is_file(), f"Build the release binary first: {binary}"
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
@@ -56,7 +57,8 @@ try:
     print("initialize:", json.dumps(init), flush=True)
     rpc({"jsonrpc": "2.0", "method": "notifications/initialized"}, 202)
     tools = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
-    assert [tool["name"] for tool in tools["result"]["tools"]] == ["marco"]
+    assert {tool["name"] for tool in tools["result"]["tools"]} == {"marco"} | {s["name"] for s in json.loads((root/"src/tools/catalog.json").read_text())}
+    subprocess.run([os.sys.executable, str(root/"qa/smoke.py"), base], check=True)
     result = rpc({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                   "params": {"name": "marco", "arguments": {}}})
     assert result["result"]["content"] == [{"type": "text", "text": "polo"}]

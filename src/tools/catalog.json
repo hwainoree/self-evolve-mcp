@@ -1,0 +1,40 @@
+[
+  {
+    "name": "transfer_seconds",
+    "description": "Ideal transfer duration in seconds from decimal megabytes and usable megabits per second, excluding overhead.",
+    "inputs": {
+      "size_mb": 0,
+      "rate_mbps": 1e-06
+    },
+    "program": [
+      "size_mb",
+      8,
+      "*",
+      "rate_mbps",
+      "/"
+    ],
+    "tests": [
+      [
+        {
+          "size_mb": 500,
+          "rate_mbps": 100
+        },
+        40
+      ],
+      [
+        {
+          "size_mb": 0,
+          "rate_mbps": 1
+        },
+        0
+      ],
+      [
+        {
+          "size_mb": 1.5,
+          "rate_mbps": 24
+        },
+        0.5
+      ]
+    ]
+  }
+]

@@ -1,8 +1,8 @@
 # self-evolve-mcp
 
-A small, extensible Rust MCP server using the official [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk) SDK (pinned to 3.10.0) and Axum. It exposes exactly one tool: `marco`, taking no arguments and returning the text `polo`.
+A small, extensible Rust MCP server using the official [`rmcp`](https://github.com/modelcontextprotocol/rust-sdk) SDK (pinned to 3.10.0) and Axum. The health tool `marco` returns `polo`. See the [engineering catalog](src/tools/catalog.json) for input bounds, formulas and runnable examples.
 
-Despite the project name, there is **no self-modification, autonomous evolution, shell execution, or deployment functionality**. New tools are added by editing Rust source and rebuilding.
+The public server cannot edit or deploy itself. A separate daily pipeline designs and reviews one useful bounded engineering calculation, runs examples and CI, then rolls out the catalog. No generated shell or Rust runs. See [daily delivery](docs/DAILY.md).
 
 ## Endpoints
 
@@ -12,7 +12,7 @@ Despite the project name, there is **no self-modification, autonomous evolution,
 | `/healthz` | Liveness/readiness response: HTTP 200, body `ok` |
 | `/` | JSON service metadata advertising `/mcp` |
 
-The live public MCP URL is **https://mcm.hn.yaaha.net/mcp**, verified with trusted HTTPS, MCP initialization, tool discovery and an actual `marco` call returning `polo`. The base URL https://mcm.hn.yaaha.net advertises the endpoint. The deployed release is **v0.1.1**. See [DEPLOYMENT.md](DEPLOYMENT.md) for the current checksum-pinned ARM64 release-binary bootstrap using a Debian trixie runtime while registry access is pending; the Dockerfile provides an alternative source-build path.
+The live public MCP URL is **https://mcm.hn.yaaha.net/mcp**, verified with trusted HTTPS, MCP initialization, tool discovery and an actual `marco` call returning `polo`. The base URL https://mcm.hn.yaaha.net advertises the endpoint. The deployed release is **v0.2.0**. See [DEPLOYMENT.md](DEPLOYMENT.md) for the current checksum-pinned ARM64 release-binary bootstrap using a Debian trixie runtime while registry access is pending; the Dockerfile provides an alternative source-build path.
 
 ## Build and run
 
@@ -55,7 +55,7 @@ curl --fail http://127.0.0.1:8080/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"marco","arguments":{}}}'
 ```
 
-The last response contains `"content":[{"type":"text","text":"polo"}]`. `tools/list` advertises only `marco`.
+The last response contains `"content":[{"type":"text","text":"polo"}]`. For example, `transfer_seconds` with `{"size_mb":500,"rate_mbps":100}` returns `40`.
 
 ## Security and limits
 

@@ -46,7 +46,7 @@ async fn rpc(client: &reqwest::Client, url: &str, body: Value) -> Value {
 }
 
 #[tokio::test]
-async fn mcp_initializes_lists_only_marco_and_returns_polo() {
+async fn mcp_initializes_lists_catalog_and_returns_polo() {
     let (client, url, handle) = spawn().await;
     let init = rpc(&client, &url, json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"integration-test","version":"1"}}})).await;
     assert_eq!(init["result"]["serverInfo"]["name"], "self-evolve-mcp");
@@ -67,9 +67,21 @@ async fn mcp_initializes_lists_only_marco_and_returns_polo() {
     )
     .await;
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 1);
-    assert_eq!(tools[0]["name"], "marco");
-    assert_eq!(tools[0]["inputSchema"]["properties"], json!({}));
+    assert!(tools.iter().any(|t| t["name"] == "transfer_seconds"));
+    let res=rpc(&client,&url,json!({"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"transfer_seconds","arguments":{"size_mb":500,"rate_mbps":100}}})).await;
+    assert_eq!(res["result"]["content"][0]["text"], "40");
+    for args in [
+        json!({}),
+        json!({"size_mb":500,"rate_mbps":0}),
+        json!({"size_mb":-5,"rate_mbps":1}),
+        json!({"size_mb":1,"rate_mbps":2,"extra":true}),
+    ] {
+        let res=rpc(&client,&url,json!({"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"transfer_seconds","arguments":args}})).await;
+        assert!(res.get("error").is_some(), "{res}");
+    }
+    let marco = tools.iter().find(|t| t["name"] == "marco").unwrap();
+    assert_eq!(marco["name"], "marco");
+    assert_eq!(marco["inputSchema"]["properties"], json!({}));
     let call = rpc(&client, &url, json!({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"marco","arguments":{}}})).await;
     assert_eq!(
         call["result"]["content"],
