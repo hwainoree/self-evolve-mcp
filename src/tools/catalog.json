@@ -36,5 +36,42 @@
         0.5
       ]
     ]
+  },
+  {
+    "name": "rollout_waves",
+    "description": "Number of rollout waves for whole instances updated in fixed whole instance batches, assuming no failures or retries.",
+    "inputs": {
+      "instances": 0,
+      "batch_size": 1
+    },
+    "program": [
+      "instances",
+      "batch_size",
+      "/",
+      "ceil"
+    ],
+    "tests": [
+      [
+        {
+          "instances": 0,
+          "batch_size": 1
+        },
+        0
+      ],
+      [
+        {
+          "instances": 10,
+          "batch_size": 3
+        },
+        4
+      ],
+      [
+        {
+          "instances": 12,
+          "batch_size": 4
+        },
+        3
+      ]
+    ]
   }
 ]
