@@ -73,5 +73,70 @@
         3
       ]
     ]
+  },
+  {
+    "name": "encore_song_capacity",
+    "description": "Maximum whole encore songs that fit in remaining minutes after setup, outro, and reserve. Assumes equal song lengths and gaps only between songs.",
+    "inputs": {
+      "time_remaining_min": 0,
+      "song_min": 1e-06,
+      "gap_min": 0,
+      "setup_min": 0,
+      "outro_min": 0,
+      "reserve_min": 0
+    },
+    "program": [
+      "time_remaining_min",
+      "setup_min",
+      "-",
+      "outro_min",
+      "-",
+      "reserve_min",
+      "-",
+      "gap_min",
+      "+",
+      "song_min",
+      "gap_min",
+      "+",
+      "/",
+      "floor",
+      0,
+      ">"
+    ],
+    "tests": [
+      [
+        {
+          "time_remaining_min": 20,
+          "song_min": 4,
+          "gap_min": 1,
+          "setup_min": 1,
+          "outro_min": 2,
+          "reserve_min": 2
+        },
+        3
+      ],
+      [
+        {
+          "time_remaining_min": 12,
+          "song_min": 4,
+          "gap_min": 1,
+          "setup_min": 1,
+          "outro_min": 1,
+          "reserve_min": 1
+        },
+        2
+      ],
+      [
+        {
+          "time_remaining_min": 3,
+          "song_min": 4,
+          "gap_min": 0.5,
+          "setup_min": 1,
+          "outro_min": 1,
+          "reserve_min": 1
+        },
+        0
+      ]
+    ]
   }
 ]
