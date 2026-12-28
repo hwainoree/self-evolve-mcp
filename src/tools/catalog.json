@@ -138,5 +138,75 @@
         0
       ]
     ]
+  },
+  {
+    "name": "learning_plan_sessions",
+    "description": "Minimum whole focus sessions for study units, one review per started unit group, and practice items. Assumes work can span sessions.",
+    "inputs": {
+      "units_to_cover": 0,
+      "minutes_per_unit": 0,
+      "units_per_review": 1e-06,
+      "minutes_per_review": 0,
+      "practice_items": 0,
+      "minutes_per_practice_item": 0,
+      "focus_minutes_per_session": 1e-06
+    },
+    "program": [
+      "units_to_cover",
+      "minutes_per_unit",
+      "*",
+      "units_to_cover",
+      "units_per_review",
+      "/",
+      "ceil",
+      "minutes_per_review",
+      "*",
+      "+",
+      "practice_items",
+      "minutes_per_practice_item",
+      "*",
+      "+",
+      "focus_minutes_per_session",
+      "/",
+      "ceil"
+    ],
+    "tests": [
+      [
+        {
+          "units_to_cover": 20,
+          "minutes_per_unit": 3,
+          "units_per_review": 5,
+          "minutes_per_review": 10,
+          "practice_items": 8,
+          "minutes_per_practice_item": 5,
+          "focus_minutes_per_session": 60
+        },
+        3
+      ],
+      [
+        {
+          "units_to_cover": 0,
+          "minutes_per_unit": 3,
+          "units_per_review": 5,
+          "minutes_per_review": 10,
+          "practice_items": 0,
+          "minutes_per_practice_item": 5,
+          "focus_minutes_per_session": 60
+        },
+        0
+      ],
+      [
+        {
+          "units_to_cover": 10,
+          "minutes_per_unit": 2,
+          "units_per_review": 5,
+          "minutes_per_review": 5,
+          "practice_items": 10,
+          "minutes_per_practice_item": 2,
+          "focus_minutes_per_session": 50
+        },
+        1
+      ]
+    ]
   }
 ]
