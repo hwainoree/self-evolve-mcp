@@ -208,5 +208,101 @@
         1
       ]
     ]
+  },
+  {
+    "name": "rotated_bed_plant_capacity",
+    "description": "Unlike soil bag or wallpaper strip counts, compares two planting orientations. Result is maximum whole plants in a rectangular bed, with meter inputs, uniform edge margin, no stagger and edges included.",
+    "inputs": {
+      "length_m": 0,
+      "width_m": 0,
+      "edge_margin_m": 0,
+      "plant_spacing_m": 1e-06,
+      "row_spacing_m": 1e-06
+    },
+    "program": [
+      "length_m",
+      "edge_margin_m",
+      2,
+      "*",
+      "-",
+      "plant_spacing_m",
+      "/",
+      "floor",
+      1,
+      "+",
+      0,
+      ">",
+      "width_m",
+      "edge_margin_m",
+      2,
+      "*",
+      "-",
+      "row_spacing_m",
+      "/",
+      "floor",
+      1,
+      "+",
+      0,
+      ">",
+      "*",
+      "length_m",
+      "edge_margin_m",
+      2,
+      "*",
+      "-",
+      "row_spacing_m",
+      "/",
+      "floor",
+      1,
+      "+",
+      0,
+      ">",
+      "width_m",
+      "edge_margin_m",
+      2,
+      "*",
+      "-",
+      "plant_spacing_m",
+      "/",
+      "floor",
+      1,
+      "+",
+      0,
+      ">",
+      "*",
+      ">"
+    ],
+    "tests": [
+      [
+        {
+          "length_m": 3,
+          "width_m": 1,
+          "edge_margin_m": 0,
+          "plant_spacing_m": 0.5,
+          "row_spacing_m": 1
+        },
+        14
+      ],
+      [
+        {
+          "length_m": 4,
+          "width_m": 2,
+          "edge_margin_m": 0.1,
+          "plant_spacing_m": 0.6,
+          "row_spacing_m": 1.2
+        },
+        16
+      ],
+      [
+        {
+          "length_m": 1,
+          "width_m": 1,
+          "edge_margin_m": 0.6,
+          "plant_spacing_m": 1,
+          "row_spacing_m": 1
+        },
+        0
+      ]
+    ]
   }
 ]
