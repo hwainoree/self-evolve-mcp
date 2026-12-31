@@ -304,5 +304,113 @@
         0
       ]
     ]
+  },
+  {
+    "name": "print_long_edge_limit",
+    "description": "Maximum finished artwork long edge in inches, allowing 90 degree rotation. Assumes uniform sheet edge margins, external bleed, and a minimum pixels per inch.",
+    "inputs": {
+      "sheet_w_in": 0,
+      "sheet_h_in": 0,
+      "margin_in": 0,
+      "bleed_in": 0,
+      "art_w_px": 1e-06,
+      "art_h_px": 1e-06,
+      "min_ppi": 1e-06
+    },
+    "program": [
+      "sheet_w_in",
+      "margin_in",
+      "bleed_in",
+      "+",
+      2,
+      "*",
+      "-",
+      0,
+      ">",
+      "art_w_px",
+      "/",
+      "sheet_h_in",
+      "margin_in",
+      "bleed_in",
+      "+",
+      2,
+      "*",
+      "-",
+      0,
+      ">",
+      "art_h_px",
+      "/",
+      "<",
+      "sheet_w_in",
+      "margin_in",
+      "bleed_in",
+      "+",
+      2,
+      "*",
+      "-",
+      0,
+      ">",
+      "art_h_px",
+      "/",
+      "sheet_h_in",
+      "margin_in",
+      "bleed_in",
+      "+",
+      2,
+      "*",
+      "-",
+      0,
+      ">",
+      "art_w_px",
+      "/",
+      "<",
+      ">",
+      1,
+      "min_ppi",
+      "/",
+      "<",
+      "art_w_px",
+      "art_h_px",
+      ">",
+      "*"
+    ],
+    "tests": [
+      [
+        {
+          "sheet_w_in": 8,
+          "sheet_h_in": 12,
+          "margin_in": 0,
+          "bleed_in": 0,
+          "art_w_px": 3000,
+          "art_h_px": 2000,
+          "min_ppi": 100
+        },
+        12
+      ],
+      [
+        {
+          "sheet_w_in": 12,
+          "sheet_h_in": 8,
+          "margin_in": 0.5,
+          "bleed_in": 0.125,
+          "art_w_px": 3000,
+          "art_h_px": 2000,
+          "min_ppi": 300
+        },
+        10
+      ],
+      [
+        {
+          "sheet_w_in": 0,
+          "sheet_h_in": 12,
+          "margin_in": 0,
+          "bleed_in": 0,
+          "art_w_px": 3000,
+          "art_h_px": 2000,
+          "min_ppi": 300
+        },
+        0
+      ]
+    ]
   }
 ]
