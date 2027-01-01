@@ -412,5 +412,77 @@
         0
       ]
     ]
+  },
+  {
+    "name": "focus_stack_capture_seconds",
+    "description": "Estimated focus stack capture time in seconds with uniform depth coverage and exposure times. Advance capped at coverage, brackets rounded up to at least 1, no move before first position.",
+    "inputs": {
+      "subject_depth_mm": 0,
+      "in_focus_depth_mm": 1e-06,
+      "requested_advance_mm": 1e-06,
+      "exposures_per_position": 0,
+      "exposure_seconds": 0,
+      "move_seconds": 0
+    },
+    "program": [
+      "subject_depth_mm",
+      "in_focus_depth_mm",
+      "-",
+      0,
+      ">",
+      "in_focus_depth_mm",
+      "requested_advance_mm",
+      "<",
+      "/",
+      "ceil",
+      1,
+      "+",
+      "exposures_per_position",
+      "ceil",
+      1,
+      ">",
+      "exposure_seconds",
+      "*",
+      "move_seconds",
+      "+",
+      "*",
+      "move_seconds",
+      "-"
+    ],
+    "tests": [
+      [
+        {
+          "subject_depth_mm": 10,
+          "in_focus_depth_mm": 4,
+          "requested_advance_mm": 3,
+          "exposures_per_position": 3,
+          "exposure_seconds": 0.5,
+          "move_seconds": 2
+        },
+        8.5
+      ],
+      [
+        {
+          "subject_depth_mm": 4,
+          "in_focus_depth_mm": 4,
+          "requested_advance_mm": 2,
+          "exposures_per_position": 1,
+          "exposure_seconds": 2,
+          "move_seconds": 5
+        },
+        2
+      ],
+      [
+        {
+          "subject_depth_mm": 12,
+          "in_focus_depth_mm": 3,
+          "requested_advance_mm": 10,
+          "exposures_per_position": 2.1,
+          "exposure_seconds": 0.25,
+          "move_seconds": 1
+        },
+        6
+      ]
+    ]
   }
 ]
